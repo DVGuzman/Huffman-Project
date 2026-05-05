@@ -32,8 +32,15 @@ class TreePanel extends JPanel {
         g.fillOval(x - 15, y - 15, 30, 30);
 
         g.setColor(Color.WHITE);
-        String texto = nodo.caracter == '\0' ? "*" : String.valueOf(nodo.caracter);
-        g.drawString(texto, x - 5, y + 5);
+        String texto = nodo.caracter == '\0' 
+            ? "(" + nodo.frecuencia + ")" 
+            : nodo.caracter + "(" + nodo.frecuencia + ")";
+
+        FontMetrics fm = g.getFontMetrics();
+        int textWidth = fm.stringWidth(texto);
+        int textHeight = fm.getAscent();
+
+        g.drawString(texto, x - textWidth / 2, y + textHeight / 4);
 
         g.setColor(Color.BLACK);
 

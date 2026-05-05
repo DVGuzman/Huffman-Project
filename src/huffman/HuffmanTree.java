@@ -58,7 +58,7 @@ class HuffmanTree {
     public void imprimirArbol(Nodo nodo, String prefijo, boolean esIzq) {
         if (nodo != null) {
             System.out.println(prefijo + (esIzq ? "├── " : "└── ") +
-                    (nodo.caracter == '\0' ? "*" : nodo.caracter) +
+                    (nodo.caracter == '⚪' ? "⚪" : nodo.caracter) +
                     " (" + nodo.frecuencia + ")");
             imprimirArbol(nodo.izquierda, prefijo + (esIzq ? "│   " : "    "), true);
             imprimirArbol(nodo.derecha, prefijo + (esIzq ? "│   " : "    "), false);
